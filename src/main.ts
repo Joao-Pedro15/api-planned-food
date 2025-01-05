@@ -1,9 +1,10 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './core/app.module';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
-import npmPackage from '../package.json'
-import os from 'os';
+import npmPackage from '../package.json';
+import os from 'node:os';
 import { performance } from 'node:perf_hooks';
+import { patchNestJsSwagger } from 'nestjs-zod';
 
 function getPackageDetails() {
   return {
@@ -12,12 +13,13 @@ function getPackageDetails() {
     enterpriseName: 'Planned Food S/A',
     description: npmPackage.description,
     author: npmPackage.author,
-    contact: npmPackage.contact
+    contact: npmPackage.contact,
   };
 }
 
 function logStartupMessage(port: number, startTime: number) {
-  const { name, version, enterpriseName, author, description, contact } = getPackageDetails();
+  const { name, version, enterpriseName, author, description, contact } =
+    getPackageDetails();
   const runtime = `${process.title} v${process.version}`;
   const startupTime = `${(performance.now() - startTime).toFixed(2)}ms`;
 
@@ -45,25 +47,21 @@ const port = 3000;
 const startTime = performance.now();
 
 async function bootstrap() {
+  patchNestJsSwagger();
   const app = await NestFactory.create(AppModule);
 
-
   const config = new DocumentBuilder()
-  .setTitle(npmPackage.name)
-  .setDescription(npmPackage.description)
-  .setVersion(npmPackage.version)
-  .setContact(npmPackage.name, npmPackage.author, npmPackage.contact)
-  .build()
+    .setTitle(npmPackage.name)
+    .setDescription(npmPackage.description)
+    .setVersion(npmPackage.version)
+    .setContact(npmPackage.name, npmPackage.author, npmPackage.contact)
+    .build();
 
-  const document = SwaggerModule.createDocument(app, config)
-  SwaggerModule.setup('api', app, document)
-
+  const document = SwaggerModule.createDocument(app, config);
+  SwaggerModule.setup('api', app, document);
 
   await app.listen(process.env.PORT ?? 3000);
-  logStartupMessage(port, startTime)
-
+  logStartupMessage(port, startTime);
 }
-
-
 
 bootstrap();
