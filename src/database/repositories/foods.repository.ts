@@ -8,7 +8,7 @@ import {
 
 @Injectable()
 export class FoodsRepository {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(private readonly prisma: PrismaService) { }
 
   async get(query: GetFoodsQueryDto): Promise<Food[]> {
     const params: Prisma.FoodFindManyArgs = { where: {} };
@@ -31,9 +31,28 @@ export class FoodsRepository {
     const select: Prisma.FoodSelect = {
       id: true,
       name: true,
+      nutrients: {
+        select: {
+          carbohydrates: true,
+          protein: true,
+          kcal: true,
+          lipids: true
+        }
+      },
       category: { select: { name: true } },
     };
     params.select = select;
     return await this.prisma.food.findMany(params);
   }
+
+  async getById(id: number) {
+    return await this.prisma.food.findUnique({
+      where: { id },
+      include: {
+        category: true,
+        nutrients: true
+      }
+    })
+  }
+
 }

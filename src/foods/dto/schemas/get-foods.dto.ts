@@ -1,3 +1,4 @@
+import { ApiProperty } from '@nestjs/swagger';
 import { createZodDto } from 'nestjs-zod';
 import { z } from 'zod';
 
@@ -32,4 +33,16 @@ const querySchema = z.object({
     .default('1'),
 });
 
-export class GetFoodsQueryDto extends createZodDto(querySchema) {}
+export class GetFoodsQueryDto extends createZodDto(querySchema) {
+  @ApiProperty({ enum: CategoriesEnum, required: false })
+  category?: CategoriesEnum
+
+  @ApiProperty({ type: String, required: false })
+  name?: string
+
+  @ApiProperty({ type: String, required: false })
+  page!: number
+
+  @ApiProperty({ type: String, required: false })
+  pageSize!: number
+}
