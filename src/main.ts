@@ -50,6 +50,11 @@ async function bootstrap() {
   patchNestJsSwagger();
   const app = await NestFactory.create(AppModule);
 
+  app.enableCors({
+    origin: 'http://localhost:5173',
+    credentials: true,
+  });
+
   const config = new DocumentBuilder()
     .setTitle(npmPackage.name)
     .setDescription(npmPackage.description)
