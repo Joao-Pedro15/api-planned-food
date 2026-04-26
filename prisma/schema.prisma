@@ -8,15 +8,15 @@ datasource db {
 }
 
 model User {
-  id            String   @id @default(uuid())
-  email         String   @unique
-  name          String?
-  image         String?
-  googleId      String?  @unique
-  emailVerified Boolean  @default(false)
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
-  meals         Meal[]
+  id             String          @id @default(uuid())
+  email          String          @unique
+  name           String?
+  image          String?
+  googleId       String?         @unique
+  emailVerified  Boolean         @default(false)
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  meals          Meal[]
   nutritionPlans NutritionPlan[]
 
   @@map("users")
@@ -75,39 +75,39 @@ model FattyAcid {
   monounsaturated Float
   polyunsaturated Float
   /// This field was commented out because of an invalid name. Please provide a valid one that matches [a-zA-Z][a-zA-Z0-9_]*
-  twelveZero Float? @map("12:0")
+  twelveZero      Float? @map("12:0")
   /// This field was commented out because of an invalid name. Please provide a valid one that matches [a-zA-Z][a-zA-Z0-9_]*
-  fourteenZero Float? @map("14:0")
+  fourteenZero    Float? @map("14:0")
   /// This field was commented out because of an invalid name. Please provide a valid one that matches [a-zA-Z][a-zA-Z0-9_]*
-  fourteenOne Float? @map("14:1")
+  fourteenOne     Float? @map("14:1")
   /// This field was commented out because of an invalid name. Please provide a valid one that matches [a-zA-Z][a-zA-Z0-9_]*
-  sixteenZero Float? @map("16:0")
+  sixteenZero     Float? @map("16:0")
   /// This field was commented out because of an invalid name. Please provide a valid one that matches [a-zA-Z][a-zA-Z0-9_]*
-  sixteenOne Float? @map("16:1")
+  sixteenOne      Float? @map("16:1")
   /// This field was commented out because of an invalid name. Please provide a valid one that matches [a-zA-Z][a-zA-Z0-9_]*
-  eighteenZero Float? @map("18:0")
+  eighteenZero    Float? @map("18:0")
   /// This field was commented out because of an invalid name. Please provide a valid one that matches [a-zA-Z][a-zA-Z0-9_]*
-  eighteenOne Float? @map("18:1")
+  eighteenOne     Float? @map("18:1")
   eighteenOneT    Float? @map("18:1t")
   eighteenTwoN6   Float? @map("18:2n6")
   eighteenTwoT    Float? @map("18:2t")
   eighteenThreeN3 Float? @map("18:3n3")
   // / This field was commented out because of an invalid name. Please provide a valid one that matches [a-zA-Z][a-zA-Z0-9_]*
-  twentyZero Float? @map("20:0")
+  twentyZero      Float? @map("20:0")
   // / This field was commented out because of an invalid name. Please provide a valid one that matches [a-zA-Z][a-zA-Z0-9_]*
-  twentyOne Float? @map("20:1")
+  twentyOne       Float? @map("20:1")
   // / This field was commented out because of an invalid name. Please provide a valid one that matches [a-zA-Z][a-zA-Z0-9_]*
-  twentyFour Float? @map("20:4")
+  twentyFour      Float? @map("20:4")
   // / This field was commented out because of an invalid name. Please provide a valid one that matches [a-zA-Z][a-zA-Z0-9_]*
-  twentyFive Float? @map("20:5")
+  twentyFive      Float? @map("20:5")
   // / This field was commented out because of an invalid name. Please provide a valid one that matches [a-zA-Z][a-zA-Z0-9_]*
-  twentyTwoZero Float? @map("22:0")
+  twentyTwoZero   Float? @map("22:0")
   // / This field was commented out because of an invalid name. Please provide a valid one that matches [a-zA-Z][a-zA-Z0-9_]*
-  twentyTwoFive Float? @map("22:5")
+  twentyTwoFive   Float? @map("22:5")
   // / This field was commented out because of an invalid name. Please provide a valid one that matches [a-zA-Z][a-zA-Z0-9_]*
-  twentyTwoSix Float? @map("22:6")
+  twentyTwoSix    Float? @map("22:6")
   // / This field was commented out because of an invalid name. Please provide a valid one that matches [a-zA-Z][a-zA-Z0-9_]*
-  twentyFourZero Float? @map("24:0")
+  twentyFourZero  Float? @map("24:0")
   food            Food   @relation(fields: [foodId], references: [id])
 
   @@map("fatty_acids")
@@ -185,38 +185,61 @@ model MealItem {
 }
 
 model NutritionPlan {
-  id                String   @id @default(uuid())
-  userId            String
-  isActive          Boolean  @default(true)
-  startDate         DateTime @default(now())
-  endDate           DateTime?
+  id        String    @id @default(uuid())
+  userId    String
+  isActive  Boolean   @default(true)
+  startDate DateTime  @default(now())
+  endDate   DateTime?
 
   // Input data
-  weight            Float    // kg
-  height            Float    // cm
-  age               Int
-  gender            String   // 'male' | 'female'
-  activityLevel     String   // 'low' | 'moderate' | 'high'
-  goal              String   // 'lose' | 'maintain' | 'gain'
+  weight        Float // kg
+  height        Float // cm
+  age           Int
+  gender        String // 'male' | 'female'
+  activityLevel String // 'low' | 'moderate' | 'high'
+  goal          String // 'lose' | 'maintain' | 'gain'
 
   // Calculated values
-  basalMetabolicRate Float   // TMB in kcal
-  totalDailyEnergy   Float   // TDEE in kcal
-  targetCalories     Float   // Final target calories after goal adjustment
+  basalMetabolicRate Float // TMB in kcal
+  totalDailyEnergy   Float // TDEE in kcal
+  targetCalories     Float // Final target calories after goal adjustment
 
   // Macros in grams
-  proteinGrams       Float
-  carbohydrateGrams  Float
-  fatGrams           Float
+  proteinGrams      Float
+  carbohydrateGrams Float
+  fatGrams          Float
 
   // Macro percentages (for reference)
-  proteinPercent     Float
+  proteinPercent      Float
   carbohydratePercent Float
   fatPercent          Float
 
-  createdAt          DateTime @default(now())
-  updatedAt          DateTime @updatedAt
-  user               User     @relation(fields: [userId], references: [id])
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  user      User       @relation(fields: [userId], references: [id])
+  waterGoal WaterGoal?
 
   @@map("nutrition_plans")
+}
+
+model WaterGoal {
+  id              String        @id @default(uuid())
+  nutritionPlanId String        @unique
+  dailyGoalMl     Float // Meta diária em ml
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  nutritionPlan   NutritionPlan @relation(fields: [nutritionPlanId], references: [id], onDelete: Cascade)
+  intakes         WaterIntake[]
+
+  @@map("water_goals")
+}
+
+model WaterIntake {
+  id          String    @id @default(uuid())
+  waterGoalId String
+  amountMl    Float // Quantidade em ml
+  recordedAt  DateTime  @default(now())
+  waterGoal   WaterGoal @relation(fields: [waterGoalId], references: [id], onDelete: Cascade)
+
+  @@map("water_intakes")
 }
