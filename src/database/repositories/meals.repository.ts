@@ -2,10 +2,14 @@ import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma.service';
 import { Prisma } from '@prisma/client';
 import { QueryMealsDto } from 'src/meals/dto/schemas/query-meals.dto';
+import dayjs from 'dayjs';
+import utc from 'dayjs/plugin/utc'
+
+dayjs.extend(utc)
 
 @Injectable()
 export class MealsRepository {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(private readonly prisma: PrismaService) { }
 
   async create(userId: string, data: Prisma.MealCreateWithoutUserInput) {
     return await this.prisma.meal.create({
@@ -21,22 +25,20 @@ export class MealsRepository {
     const where: Prisma.MealWhereInput = { userId };
 
     if (query.date) {
-      const start = new Date(query.date);
-      start.setHours(0, 0, 0, 0);
-      const end = new Date(start);
-      end.setDate(end.getDate() + 1);
+      const date = dayjs(query.date.toISOString().slice(0, 10))
+      const start = date.startOf('day').toDate();
+      const end = date.endOf('day').toDate();
       where.mealTime = { gte: start, lt: end };
     } else if (query.startDate || query.endDate) {
       where.mealTime = {};
       if (query.startDate) {
-        const start = new Date(query.startDate);
-        start.setHours(0, 0, 0, 0);
+        const date = query.startDate.toISOString().slice(0, 10)
+        const start = dayjs(date).startOf('day').toDate();
         where.mealTime.gte = start;
       }
       if (query.endDate) {
-        const end = new Date(query.endDate);
-        end.setDate(end.getDate() + 1);
-        end.setHours(0, 0, 0, 0);
+        const date = query.endDate.toISOString().slice(0, 10)
+        const end = dayjs(date).endOf('day').toDate();
         where.mealTime.lt = end;
       }
     }

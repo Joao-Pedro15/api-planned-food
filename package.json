@@ -29,6 +29,7 @@
     "@nestjs/swagger": "^8.0.1",
     "@prisma/client": "^6.1.0",
     "class-transformer": "^0.5.1",
+    "dayjs": "^1.11.20",
     "google-auth-library": "^10.6.2",
     "jsonwebtoken": "^9.0.3",
     "nestjs-zod": "^4.2.0",

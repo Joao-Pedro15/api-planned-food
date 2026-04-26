@@ -5,6 +5,7 @@ import { CreateMealDto } from './dto/schemas/create-meal.dto';
 import { UpdateMealDto } from './dto/schemas/update-meal.dto';
 import { CreateMealItemDto, UpdateMealItemDto } from './dto/schemas/create-meal-item.dto';
 import { QueryMealsDto } from './dto/schemas/query-meals.dto';
+import { parseMealTime } from 'src/common/utils/date.utils';
 
 export interface NutrientSummary {
   calories: number;
@@ -23,7 +24,7 @@ export class MealsService {
   async create(userId: string, dto: CreateMealDto) {
     return await this.mealsRepository.create(userId, {
       name: dto.name,
-      mealTime: dto.mealTime,
+      mealTime: parseMealTime(dto.mealTime.toISOString()),
     });
   }
 
