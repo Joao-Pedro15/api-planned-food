@@ -1,0 +1,26 @@
+-- CreateTable
+CREATE TABLE "nutrition_plans" (
+    "id" TEXT NOT NULL PRIMARY KEY,
+    "userId" TEXT NOT NULL,
+    "isActive" BOOLEAN NOT NULL DEFAULT true,
+    "startDate" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "endDate" DATETIME,
+    "weight" REAL NOT NULL,
+    "height" REAL NOT NULL,
+    "age" INTEGER NOT NULL,
+    "gender" TEXT NOT NULL,
+    "activityLevel" TEXT NOT NULL,
+    "goal" TEXT NOT NULL,
+    "basalMetabolicRate" REAL NOT NULL,
+    "totalDailyEnergy" REAL NOT NULL,
+    "targetCalories" REAL NOT NULL,
+    "proteinGrams" REAL NOT NULL,
+    "carbohydrateGrams" REAL NOT NULL,
+    "fatGrams" REAL NOT NULL,
+    "proteinPercent" REAL NOT NULL,
+    "carbohydratePercent" REAL NOT NULL,
+    "fatPercent" REAL NOT NULL,
+    "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" DATETIME NOT NULL,
+    CONSTRAINT "nutrition_plans_userId_fkey" FOREIGN KEY ("userId") REFERENCES "users" ("id") ON DELETE RESTRICT ON UPDATE CASCADE
+);
