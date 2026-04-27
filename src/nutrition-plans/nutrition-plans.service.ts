@@ -1,11 +1,16 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { NutritionPlansRepository } from 'src/database/repositories/nutrition-plans.repository';
+import { WaterTrackerRepository } from 'src/database/repositories/water-tracker.repository';
 import { CreateNutritionPlanDto } from './dto/schemas/create-nutrition-plan.dto';
 import { calculateBasal, BasalCalculationInput } from './domain/basal-calculation';
+import { calculateDailyWater, WaterCalculationInput } from 'src/water-tracker/domain/water-calculation';
 
 @Injectable()
 export class NutritionPlansService {
-  constructor(private readonly nutritionPlansRepository: NutritionPlansRepository) { }
+  constructor(
+    private readonly nutritionPlansRepository: NutritionPlansRepository,
+    private readonly waterTrackerRepository: WaterTrackerRepository,
+  ) {}
 
   async create(userId: string, dto: CreateNutritionPlanDto) {
     // Check if there's already an active plan
@@ -27,7 +32,7 @@ export class NutritionPlansService {
     const calculation = calculateBasal(input);
 
     // Create new plan with calculated values
-    return await this.nutritionPlansRepository.create(userId, {
+    const plan = await this.nutritionPlansRepository.create(userId, {
       isActive: true,
       weight: dto.weight,
       height: dto.height,
@@ -45,6 +50,16 @@ export class NutritionPlansService {
       carbohydratePercent: calculation.carbohydratePercent,
       fatPercent: calculation.fatPercent,
     });
+
+    // Create water goal based on weight and gender
+    const waterInput: WaterCalculationInput = {
+      weight: dto.weight,
+      gender: dto.gender,
+    };
+    const waterCalculation = calculateDailyWater(waterInput);
+    await this.waterTrackerRepository.createWaterGoal(plan.id, waterCalculation.dailyGoalMl);
+
+    return plan;
   }
 
   async getActivePlan(userId: string) {
