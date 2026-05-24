@@ -1,6 +1,6 @@
 {
   "name": "planned-food",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "This a web api for calculate calories and nutrients for your meets.",
   "author": "João Pedro Correa Monteiro (jjoao.monteiro15@gmail.com)",
   "contact": "plannedfood@gmail.com",
